@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Tema</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            transition: all 0.3s ease;
+            background: white;
+            color: black;
+        }
+        
+        body.dark-theme {
+            background: #121212;
+            color: white;
+        }
+        
+        .test-button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            margin: 10px;
+        }
+        
+        .status {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+            background: #f8f9fa;
+            color: #333;
+        }
+        
+        body.dark-theme .status {
+            background: #2d2d2d;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Prueba de Cambio de Tema</h1>
+    
+    <div class="status" id="status">
+        Tema actual: Claro
+    </div>
+    
+    <button class="test-button" onclick="toggleTheme()">
+        🌙 Cambiar Tema
+    </button>
+    
+    <button class="test-button" onclick="window.location.href='index.html'">
+        ← Volver a la PWA
+    </button>
+    
+    <div style="margin-top: 30px;">
+        <h3>¿Funciona el cambio de tema?</h3>
+        <p>Haz clic en "Cambiar Tema" y deberías ver:</p>
+        <ul>
+            <li>El fondo cambia de blanco a negro (o viceversa)</li>
+            <li>El texto cambia de color</li>
+            <li>El indicador de estado se actualiza</li>
+        </ul>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const status = document.getElementById('status');
+            const button = document.querySelector('.test-button');
+            
+            body.classList.toggle('dark-theme');
+            
+            if (body.classList.contains('dark-theme')) {
+                status.textContent = 'Tema actual: Oscuro';
+                button.textContent = '☀️ Cambiar Tema';
+                console.log('Tema oscuro activado');
+            } else {
+                status.textContent = 'Tema actual: Claro';
+                button.textContent = '🌙 Cambiar Tema';
+                console.log('Tema claro activado');
+            }
+        }
+    </script>
+</body>
+</html>
